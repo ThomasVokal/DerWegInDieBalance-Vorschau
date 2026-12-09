@@ -11,8 +11,8 @@
 
 /* Michaela ausblenden: die zwei Zeilen unten einkommentieren. Aus dem Menü „Über uns“ wird dann wieder „Über mich“.
    Die Seite michaela.html bleibt per direktem Link erreichbar. */
-.michaela { display: none !important; }
-.ohne-michaela { display: revert !important; }
+/* .michaela { display: none !important; } */
+/* .ohne-michaela { display: revert !important; } */
 .ohne-michaela { display: none; }
 
 :root {

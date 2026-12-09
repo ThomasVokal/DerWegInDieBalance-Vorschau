@@ -15,6 +15,13 @@
 <script defer src="vendor/SplitText.min.js"></script>
 <script defer src="vendor/ScrollSmoother.min.js"></script>
 <script defer src="main.js"></script>
+<script>
+/* Vorschau: Unterseiten sind noch nicht online, Klicks auf sie bleiben ohne Wirkung */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (a && /^[a-z-]+\.html$/.test(a.getAttribute('href')) && a.getAttribute('href') !== 'index.html') e.preventDefault();
+}, true);
+</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -24,12 +31,12 @@
     <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Herbert Schermayr</a>
     <nav class="nav" aria-label="Hauptnavigation">
       <div class="drop"><a class="link" href="index.html#angebot">Mein Angebot</a>
-        <div class="drop-menu"><a href="index.html#angebot"><span>Geistiges Heilen</span><small>140 Euro · ca. 70–90 Minuten</small></a><a href="index.html#angebot"><span>Geistige Wirbelsäulenaufrichtung</span><small>140 Euro · ca. 70–90 Minuten</small></a><a href="index.html#angebot"><span>Klangschalenanwendung</span><small>80 Euro · 50–60 Minuten</small></a></div></div>
-      <div class="drop michaela"><a class="link" href="index.html#ueber-mich">Über uns</a>
-        <div class="drop-menu"><a href="index.html#ueber-mich"><span>Herbert Schermayr</span><small>Mein Weg zum geistigen Heilen</small></a><a href="index.html#ueber-mich"><span>Michaela Sontacchi-Schermayr</span><small>Vom Büroalltag zur Berufung</small></a></div></div>
-      <a class="link ohne-michaela" href="index.html#ueber-mich">Über mich</a>
-      <a class="link" href="index.html#kontakt">Kontakt</a>
-      <a class="btn btn--light" href="index.html#kontakt">Termin vereinbaren</a>
+        <div class="drop-menu"><a href="geistiges-heilen.html"><span>Geistiges Heilen</span><small>140 Euro · ca. 70–90 Minuten</small></a><a href="wirbelsaeulenaufrichtung.html"><span>Geistige Wirbelsäulenaufrichtung</span><small>140 Euro · ca. 70–90 Minuten</small></a><a href="klangschalen.html"><span>Klangschalenanwendung</span><small>80 Euro · 50–60 Minuten</small></a></div></div>
+      <div class="drop michaela"><a class="link" href="ueber-mich.html">Über uns</a>
+        <div class="drop-menu"><a href="ueber-mich.html"><span>Herbert Schermayr</span><small>Mein Weg zum geistigen Heilen</small></a><a href="michaela.html"><span>Michaela Sontacchi-Schermayr</span><small>Vom Büroalltag zur Berufung</small></a></div></div>
+      <a class="link ohne-michaela" href="ueber-mich.html">Über mich</a>
+      <a class="link" href="kontakt.html">Kontakt</a>
+      <a class="btn btn--light" href="kontakt.html">Termin vereinbaren</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><i aria-hidden="true"></i></button>
   </header>
@@ -38,11 +45,11 @@
   <ul>
     <li><a href="index.html" aria-current="page">Startseite</a></li>
     <li><a href="index.html#angebot">Mein Angebot</a>
-      <ul><li><a href="index.html#angebot">Geistiges Heilen</a></li><li><a href="index.html#angebot">Geistige Wirbelsäulenaufrichtung</a></li><li><a href="index.html#angebot">Klangschalenanwendung</a></li></ul></li>
-    <li class="michaela"><a href="index.html#ueber-mich">Über uns</a>
-      <ul><li><a href="index.html#ueber-mich">Herbert Schermayr</a></li><li><a href="index.html#ueber-mich">Michaela Sontacchi-Schermayr</a></li></ul></li>
-    <li class="ohne-michaela"><a href="index.html#ueber-mich">Über mich</a></li>
-    <li><a href="index.html#kontakt">Kontakt</a></li>
+      <ul><li><a href="geistiges-heilen.html">Geistiges Heilen</a></li><li><a href="wirbelsaeulenaufrichtung.html">Geistige Wirbelsäulenaufrichtung</a></li><li><a href="klangschalen.html">Klangschalenanwendung</a></li></ul></li>
+    <li class="michaela"><a href="ueber-mich.html">Über uns</a>
+      <ul><li><a href="ueber-mich.html">Herbert Schermayr</a></li><li><a href="michaela.html">Michaela Sontacchi-Schermayr</a></li></ul></li>
+    <li class="ohne-michaela"><a href="ueber-mich.html">Über mich</a></li>
+    <li><a href="kontakt.html">Kontakt</a></li>
   </ul>
   <div class="menu-actions">
     <a class="btn btn--light" href="https://wa.me/4369911309800">WhatsApp</a>
@@ -86,24 +93,27 @@
     </div>
     <div class="wrap">
     <div class="cards">
-      <div class="card">
+      <a class="card" href="geistiges-heilen.html">
         <div class="pic"><img src="assets/haende-herz.jpg" srcset="assets/haende-herz-m.jpg 1200w, assets/haende-herz.jpg 3200w" sizes="(min-width: 861px) 33vw, 100vw" width="3200" height="2039" loading="lazy" alt="Zwei geöffnete Hände halten ein leuchtendes goldenes Herz" style="object-position:24% 50%"></div>
         <h3>Geistiges Heilen</h3>
         <span class="sub">Sanfte Energiearbeit zur Aktivierung Ihrer Selbstheilungskräfte.</span>
         <span class="price"><strong>140 Euro</strong><span>inkl. Vorgespräch · ca. 70–90 Minuten</span></span>
-      </div>
-      <div class="card">
+        <span class="more">Mehr erfahren</span>
+      </a>
+      <a class="card" href="wirbelsaeulenaufrichtung.html">
         <div class="pic"><img src="assets/steinturm.jpg" srcset="assets/steinturm-m.jpg 1200w, assets/steinturm.jpg 2400w" sizes="(min-width: 861px) 33vw, 100vw" width="2400" height="1800" loading="lazy" alt="Aufgerichteter Turm aus dunklen Steinen am Meer" style="object-position:64% 50%"></div>
         <h3>Geistige Wirbelsäulen&shy;aufrichtung</h3>
         <span class="sub">Innere Balance und neue Aufrichtung für Körper, Geist und Seele</span>
         <span class="price"><strong>140 Euro</strong><span>inkl. Vorgespräch · ca. 70–90 Minuten</span></span>
-      </div>
-      <div class="card">
+        <span class="more">Mehr erfahren</span>
+      </a>
+      <a class="card" href="klangschalen.html">
         <div class="pic"><img src="assets/klangschalen.jpg" srcset="assets/klangschalen-m.jpg 1200w, assets/klangschalen.jpg 3168w" sizes="(min-width: 861px) 33vw, 100vw" width="3168" height="1344" loading="lazy" alt="Klangschale mit Klöppel, umgeben von Blüten und einer Kerze" style="object-position:13% 50%"></div>
         <h3>Klangschalen&shy;anwendung</h3>
         <span class="sub">Tiefenentspannung und innere Harmonie durch sanfte Klänge</span>
         <span class="price"><strong>80 Euro</strong><span>50–60 Minuten</span></span>
-      </div>
+        <span class="more">Mehr erfahren</span>
+      </a>
     </div>
         <div class="offers-end">
           <p>Gerne bin ich für Sie da, um Sie auf Ihrem Weg zu mehr innerer Ruhe und Wohlbefinden zu unterstützen.</p>
@@ -122,7 +132,7 @@
         <div class="bio">
           <p>Heute begleite ich Menschen mit geistigem Heilen und Energiearbeit auf ihrem eigenen Weg – einfühlsam, achtsam und auf Augenhöhe.</p>
           <p class="sign">Achtsame Grüße<br>Herbert Schermayr</p>
-          
+          <p class="about-links"><a class="btn btn--ghost" href="ueber-mich.html">Mehr über mich</a><a class="btn btn--ghost michaela" href="michaela.html">Michaela kennenlernen</a></p>
         </div>
         </div>
       </div>
@@ -147,7 +157,8 @@
             <a class="btn" href="https://wa.me/4369911309800">WhatsApp schreiben</a>
             <a class="btn btn--ghost" href="tel:+4369911309800">Anrufen</a>
             <a class="btn btn--ghost" href="mailto:office@balance.at">E-Mail senden</a>
-            </div>
+            <a class="btn btn--ghost" href="kontakt.html">Kontaktformular</a>
+          </div>
         </div>
         <div class="badges">
           <a href="https://oedagh.at/" target="_blank" rel="noopener"><img src="assets/oedagh-mitglied.png" width="150" height="51" loading="lazy" alt="ÖDAGH Mitglied – zur Website des Österreichischen Dachverbands Geistiges Heilen (öffnet in neuem Tab)"></a>
@@ -175,6 +186,7 @@
     </div>
     <div class="footer-base">
       <span>© 2026 Herbert Schermayr</span>
+      <span class="footer-nav"><a class="link" href="impressum.html">Impressum</a><a class="link" href="datenschutz.html">Datenschutz</a></span>
     </div>
   </div>
 </footer>
