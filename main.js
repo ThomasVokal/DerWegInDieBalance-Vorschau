@@ -50,6 +50,9 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
   const enter = (trigger, start = 'top 85%') => ({ trigger, start, once: true });
 
   // Weiches Nachgleiten beim Scrollen mit Maus und Trackpad; auf Touch-Geräten bleibt das native Scrollen
+  const touch = matchMedia('(pointer: coarse)').matches;
+  // Ein- und ausfahrende Adressleiste am Handy ändert die Fensterhöhe: nicht jedes Mal alle Scroll-Effekte neu berechnen (sonst springen sie)
+  ScrollTrigger.config({ ignoreMobileResize: true });
   const smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 0.5 } /* kleiner = direkter; 1+ wirkt beim Trackpad träge */);
 
   // Sprungmarken auf derselben Seite (Menü, „Zum Inhalt springen“, index.html#angebot auf der Startseite) über den Smoother anfahren
@@ -78,7 +81,8 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
   // nach oben als das Bild, das Bild bleibt zurück: Tiefe statt Folienwechsel.
   if ($('.hero-img')) {
     gsap.from('.hero-img', { scale: 1.15, duration: 2.8, ease: 'power2.out' });
-    gsap.to('.hero-img', { yPercent: 22, ease: 'none', scrollTrigger: scrub('.hero', 'top top') });
+    // Am Handy kein Parallax: beim nativen Touch-Scrollen hinkt die Bildverschiebung einen Frame hinterher und ruckelt
+    if (!touch) gsap.to('.hero-img', { yPercent: 22, ease: 'none', scrollTrigger: scrub('.hero', 'top top') });
   }
   gsap.from('.header', { opacity: 0, y: -16, delay: 0.3 });
   lines($('.hero h1'), { delay: 0.4, stagger: 0.12 });
