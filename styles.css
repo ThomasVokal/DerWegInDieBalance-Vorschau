@@ -107,6 +107,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .bar.is-solid .btn--light:hover { background: transparent; color: var(--gold); }
 .header { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; height: var(--bar-h); transition: height .3s ease; }
 .bar.is-solid .header { height: 72px; }
+/* Native Sprungmarken (Handy): Ziel nicht unter der Kopfzeile verstecken */
+section[id] { scroll-margin-top: 64px; }
+/* Am Handy kein Weichzeichner hinter der Leiste: der kostet beim Scrollen über große Bilder Bildrate */
+@media (pointer: coarse) { .bar.is-solid { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 html.menu-open .bar { transform: none; background: transparent; color: var(--paper); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font: 400 1.5rem/1 var(--serif); text-decoration: none; }
 /* Logo als Maske in der Schriftfarbe, damit es auf dem Foto ruhig und lesbar bleibt */

@@ -49,24 +49,26 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
   const scrub = (trigger, start = 'top bottom', end = 'bottom top') => ({ trigger, start, end, scrub: true });
   const enter = (trigger, start = 'top 85%') => ({ trigger, start, once: true });
 
-  // Weiches Nachgleiten beim Scrollen mit Maus und Trackpad; auf Touch-Geräten bleibt das native Scrollen
+  // Am Handy (Touch) keine scrollgebundenen Effekte: der Browser scrollt dort selbst, und jede Verschiebung per Skript
+  // kommt einen Frame zu spät und ruckelt. Dort nur Einblendungen beim Erscheinen und natives Scrollen.
   const touch = matchMedia('(pointer: coarse)').matches;
   // Ein- und ausfahrende Adressleiste am Handy ändert die Fensterhöhe: nicht jedes Mal alle Scroll-Effekte neu berechnen (sonst springen sie)
   ScrollTrigger.config({ ignoreMobileResize: true });
-  const smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 0.5 } /* kleiner = direkter; 1+ wirkt beim Trackpad träge */);
+  // Weiches Nachgleiten nur mit Maus und Trackpad
+  const smoother = touch ? null : ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 0.5 } /* kleiner = direkter; 1+ wirkt beim Trackpad träge */);
 
   // Sprungmarken auf derselben Seite (Menü, „Zum Inhalt springen“, index.html#angebot auf der Startseite) über den Smoother anfahren
   const page = url => url.pathname.replace(/index\.html$/, '');
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href*="#"]');
     const target = a && a.hash && page(a) === page(location) && document.querySelector(a.hash);
-    if (!target) return;
+    if (!target || !smoother) return; // am Handy übernimmt der Browser den Sprung
     e.preventDefault();
     smoother.scrollTo(a.hash === '#top' ? 0 : target, true, 'top top');
     if (target.id === 'inhalt') target.focus({ preventScroll: true });
   });
   // Ankunft von einer Unterseite mit Sprungmarke, z. B. index.html#angebot
-  if (location.hash && $(location.hash)) addEventListener('load', () => smoother.scrollTo(location.hash, false, 'top top'));
+  if (smoother && location.hash && $(location.hash)) addEventListener('load', () => smoother.scrollTo(location.hash, false, 'top top'));
 
   // Text fährt Zeile für Zeile hinter einer Maske hoch
   const lines = (el, vars) => SplitText.create(el, {
@@ -81,7 +83,6 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
   // nach oben als das Bild, das Bild bleibt zurück: Tiefe statt Folienwechsel.
   if ($('.hero-img')) {
     gsap.from('.hero-img', { scale: 1.15, duration: 2.8, ease: 'power2.out' });
-    // Am Handy kein Parallax: beim nativen Touch-Scrollen hinkt die Bildverschiebung einen Frame hinterher und ruckelt
     if (!touch) gsap.to('.hero-img', { yPercent: 22, ease: 'none', scrollTrigger: scrub('.hero', 'top top') });
   }
   gsap.from('.header', { opacity: 0, y: -16, delay: 0.3 });
@@ -91,7 +92,7 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
     gsap.from('.hero-bottom > *', { opacity: 0, y: 24, stagger: 0.12, delay: 1.1 });
   }
   gsap.from('.page-title .eyebrow, .hero-sub', { opacity: 0, y: 24, stagger: 0.12, delay: 0.9 });
-  gsap.to(all('.hero #top, .hero-bottom, .page-title'), { y: () => -innerHeight * 0.3, opacity: 0, ease: 'none', scrollTrigger: { ...scrub('.hero', 'top top'), invalidateOnRefresh: true } });
+  if (!touch) gsap.to(all('.hero #top, .hero-bottom, .page-title'), { y: () => -innerHeight * 0.3, opacity: 0, ease: 'none', scrollTrigger: { ...scrub('.hero', 'top top'), invalidateOnRefresh: true } });
 
   // Leitsatz: Logo dreht sich sanft ein, die Wörter hellen sich im Takt des Scrollens auf
   if ($('.motto')) {
@@ -104,7 +105,7 @@ if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.Scroll
   all('.head h2, .about h2, .lead, .footer-name').forEach(el => lines(el, { scrollTrigger: enter(el) }));
 
   // Bilder: der Rahmen steht fest und bündig, nur das Bild darin wandert langsamer als die Seite
-  all('.pic').forEach(pic => gsap.fromTo(pic.querySelector('img'),
+  if (!touch) all('.pic').forEach(pic => gsap.fromTo(pic.querySelector('img'),
     { yPercent: -7, scale: 1.18 }, { yPercent: 7, scale: 1.18, ease: 'none', scrollTrigger: scrub(pic) }));
 
   // Übrige Blöcke steigen leise nach (Rechtliches bleibt ruhig stehen)
